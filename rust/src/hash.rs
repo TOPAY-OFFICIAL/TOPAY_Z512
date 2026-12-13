@@ -10,8 +10,7 @@ use crate::{
     error::{Result, TopayzError},
     HASH_SIZE,
 };
-use std::collections::hash_map::DefaultHasher;
-use std::hash::{Hash as StdHash, Hasher};
+use sha3::{Digest, Sha3_512};
 
 /// A 512-bit cryptographic hash with optimized operations
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -20,46 +19,17 @@ pub struct Hash {
 }
 
 impl Hash {
-    /// Create a new hash from input data with optimized hashing
+    /// Create a new SHA3-512 hash from input data with domain separation.
     #[inline]
     pub fn new(data: &[u8]) -> Self {
-        let mut hasher = DefaultHasher::new();
-        data.hash(&mut hasher);
-        let hash_value = hasher.finish();
-
-        // Optimized 512-bit expansion using SIMD-friendly operations
+        let mut hasher = Sha3_512::new();
+        hasher.update(b"TOPAY-Z512-v2:new:");
+        hasher.update((data.len() as u64).to_le_bytes());
+        hasher.update(data);
+        let result = hasher.finalize();
         let mut bytes = [0u8; HASH_SIZE];
-        let hash_bytes = hash_value.to_le_bytes();
-
-        // Unrolled loop for better performance
-        unsafe {
-            let bytes_ptr = bytes.as_mut_ptr();
-            let hash_ptr = hash_bytes.as_ptr();
-
-            // Fill 8 chunks of 8 bytes each with optimized mixing
-            for i in 0..8 {
-                let offset = i * 8;
-                let mix_factor = (i as u8).wrapping_mul(17);
-
-                for j in 0..8 {
-                    *bytes_ptr.add(offset + j) = (*hash_ptr.add(j))
-                        .wrapping_add(mix_factor)
-                        .wrapping_add(j as u8);
-                }
-            }
-        }
-
-        // Optimized length mixing
-        let len_hash = (data.len() as u64).wrapping_mul(0x9e3779b97f4a7c15);
-        let len_bytes = len_hash.to_le_bytes();
-
-        // XOR length into first and last 8 bytes
-        for i in 0..8 {
-            bytes[i] ^= len_bytes[i];
-            bytes[HASH_SIZE - 8 + i] ^= len_bytes[i];
-        }
-
-        Hash { bytes }
+        bytes.copy_from_slice(&result);
+        Self { bytes }
     }
 
     /// Create a hash from raw bytes (zero-cost)
@@ -133,66 +103,36 @@ impl Hash {
         result
     }
 
-    /// Combine two pieces of data into a single hash (optimized, no allocation)
+    /// Combine two pieces of data into a single SHA3-512 hash with domain separation.
     #[inline]
     pub fn combine(data1: &[u8], data2: &[u8]) -> Self {
-        let mut hasher = DefaultHasher::new();
-
-        // Hash lengths first for domain separation
-        data1.len().hash(&mut hasher);
-        data2.len().hash(&mut hasher);
-
-        // Hash data
-        data1.hash(&mut hasher);
-        data2.hash(&mut hasher);
-
-        let hash_value = hasher.finish();
+        let mut hasher = Sha3_512::new();
+        hasher.update(b"TOPAY-Z512-v2:combine:");
+        hasher.update((data1.len() as u64).to_le_bytes());
+        hasher.update(data1);
+        hasher.update((data2.len() as u64).to_le_bytes());
+        hasher.update(data2);
+        let result = hasher.finalize();
         let mut bytes = [0u8; HASH_SIZE];
-        let hash_bytes = hash_value.to_le_bytes();
-
-        // Optimized expansion with better mixing
-        for i in 0..8 {
-            let offset = i * 8;
-            let mix = (i as u64).wrapping_mul(0x9e3779b97f4a7c15);
-            let mix_bytes = mix.to_le_bytes();
-
-            for j in 0..8 {
-                bytes[offset + j] = hash_bytes[j] ^ mix_bytes[j];
-            }
-        }
-
+        bytes.copy_from_slice(&result);
         Hash { bytes }
     }
 
-    /// Concatenate multiple hashes into a single hash (optimized)
+    /// Concatenate multiple hashes into a single SHA3-512 hash with domain separation.
     pub fn concat(hashes: &[&Hash]) -> Self {
         if hashes.is_empty() {
             return Hash::new(&[]);
         }
 
-        let mut hasher = DefaultHasher::new();
-        hashes.len().hash(&mut hasher);
-
-        // Hash all input hashes efficiently
+        let mut hasher = Sha3_512::new();
+        hasher.update(b"TOPAY-Z512-v2:concat:");
+        hasher.update((hashes.len() as u64).to_le_bytes());
         for hash in hashes {
-            hash.bytes.hash(&mut hasher);
+            hasher.update(hash.bytes);
         }
-
-        let hash_value = hasher.finish();
+        let result = hasher.finalize();
         let mut bytes = [0u8; HASH_SIZE];
-        let hash_bytes = hash_value.to_le_bytes();
-
-        // Optimized expansion
-        for i in 0..8 {
-            let offset = i * 8;
-            let mix = (i as u64).wrapping_mul(0xc6a4a7935bd1e995);
-            let mix_bytes = mix.to_le_bytes();
-
-            for j in 0..8 {
-                bytes[offset + j] = hash_bytes[j] ^ mix_bytes[j];
-            }
-        }
-
+        bytes.copy_from_slice(&result);
         Hash { bytes }
     }
 

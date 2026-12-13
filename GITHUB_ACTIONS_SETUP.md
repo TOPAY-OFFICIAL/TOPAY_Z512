@@ -5,7 +5,7 @@ This guide explains how to obtain and configure all the tokens needed for your T
 ## 📋 Required Tokens
 
 | Token | Purpose | Status | Required For |
-|-------|---------|--------|--------------|
+| ------- | --------- | -------- | -------------- |
 | `GITHUB_TOKEN` | Repository operations | ✅ Auto-provided | Releases, Pages deployment |
 | `NPM_TOKEN` | npm package publishing | ⚠️ Manual setup | JavaScript package publishing |
 | `CARGO_REGISTRY_TOKEN` | crates.io publishing | ⚠️ Manual setup | Rust crate publishing |

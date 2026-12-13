@@ -33,22 +33,14 @@ fn main() {
     // Step 2: Alice encapsulates
     println!("Step 2: Alice wants to send a secure message to Bob");
     println!("   🔐 Alice uses Bob's public key to 'encapsulate' a shared secret");
-<<<<<<< HEAD
     let (ciphertext, alice_shared_secret) = Kem::encapsulate(&bob_public_key).unwrap();
-=======
-    let (ciphertext, alice_shared_secret) = Kem::encapsulate(&bob_public_key);
->>>>>>> 5041bdb1714b2ac79a4649986dd348158c83a332
     println!("   ✅ Alice gets: Ciphertext + Shared Secret");
     println!("   📤 Alice sends the ciphertext to Bob (safe to intercept!)\n");
 
     // Step 3: Bob decapsulates
     println!("Step 3: Bob receives the ciphertext from Alice");
     println!("   🔓 Bob uses his secret key to 'decapsulate' the shared secret");
-<<<<<<< HEAD
     let bob_shared_secret = Kem::decapsulate(&bob_secret_key, &ciphertext).unwrap();
-=======
-    let bob_shared_secret = Kem::decapsulate(&bob_secret_key, &ciphertext);
->>>>>>> 5041bdb1714b2ac79a4649986dd348158c83a332
     println!("   ✅ Bob gets the same shared secret as Alice!\n");
 
     // Step 4: Verification

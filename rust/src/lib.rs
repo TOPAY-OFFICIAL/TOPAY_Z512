@@ -31,6 +31,7 @@ pub mod error;
 pub mod hash;
 pub mod kem;
 pub mod keypair;
+pub mod sig;
 
 #[cfg(feature = "fragmentation")]
 pub mod fragment;

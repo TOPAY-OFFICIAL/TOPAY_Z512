@@ -35,20 +35,12 @@ fn main() {
     println!("✅ Generated KEM key pair");
 
     // Alice encapsulates a shared secret using Bob's public key
-<<<<<<< HEAD
     let (ciphertext, alice_secret) = Kem::encapsulate(&kem_public).unwrap();
-=======
-    let (ciphertext, alice_secret) = Kem::encapsulate(&kem_public);
->>>>>>> 5041bdb1714b2ac79a4649986dd348158c83a332
     println!("📦 Alice encapsulated shared secret");
     println!("   Ciphertext: {}", ciphertext.to_hex());
 
     // Bob decapsulates the shared secret using his private key
-<<<<<<< HEAD
     let bob_secret = Kem::decapsulate(&kem_secret, &ciphertext).unwrap();
-=======
-    let bob_secret = Kem::decapsulate(&kem_secret, &ciphertext);
->>>>>>> 5041bdb1714b2ac79a4649986dd348158c83a332
     println!("🔓 Bob decapsulated shared secret");
 
     // Verify they have the same secret
@@ -80,15 +72,9 @@ fn main() {
     println!("💾 4. SERIALIZATION (Save/Load)");
     println!("--------------------------------");
 
-<<<<<<< HEAD
     // Save everything to hex strings / bytes
     let kem_public_hex = kem_public.to_hex();
     let kem_secret_bytes = kem_secret.to_bytes();
-=======
-    // Save everything to hex strings
-    let kem_public_hex = kem_public.to_hex();
-    let kem_secret_hex = kem_secret.to_hex();
->>>>>>> 5041bdb1714b2ac79a4649986dd348158c83a332
     let hash_hex = hash1.to_hex();
 
     println!("✅ All data serialized to hex strings");
@@ -96,11 +82,7 @@ fn main() {
     println!("   - Private key: {} chars", private_hex.len());
     println!("   - Public key:  {} chars", public_hex.len());
     println!("   - KEM public:  {} chars", kem_public_hex.len());
-<<<<<<< HEAD
     println!("   - KEM secret:  {} bytes", kem_secret_bytes.len());
-=======
-    println!("   - KEM secret:  {} chars", kem_secret_hex.len());
->>>>>>> 5041bdb1714b2ac79a4649986dd348158c83a332
     println!("   - Hash:        {} chars\n", hash_hex.len());
 
     // 🔄 5. RESTORATION
