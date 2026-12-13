@@ -28,19 +28,19 @@ flowchart LR
 
 ---
 
-### Phase 2 — Post-Quantum Signatures & Hashing (`NEXT`)
+### Phase 2 — Post-Quantum Signatures & Hashing (`COMPLETED`)
 
-- [ ] **2.1** Add **NIST FIPS 204 ML-DSA-87** (`ml-dsa` crate) for 256-bit quantum-safe digital signatures (`sign`, `verify`, validator keypairs).
-- [ ] **2.2** Audit `rust/src/hash.rs` to ensure **SHAKE256 / SHA3-512** with explicit domain separation (`TOPAY-Z512-v2`).
-- [ ] **2.3** Add unit & integration tests for ML-DSA-87 signing, verification, and malformed-signature rejection.
+- [x] **2.1** Add **NIST FIPS 204 ML-DSA-87** (`ml-dsa` crate) for 256-bit quantum-safe digital signatures (`sign`, `verify`, validator keypairs).
+- [x] **2.2** Audit `rust/src/hash.rs` to ensure **SHAKE256 / SHA3-512** with explicit domain separation (`TOPAY-Z512-v2`).
+- [x] **2.3** Add unit & integration tests for ML-DSA-87 signing, verification, and malformed-signature rejection.
 
 ---
 
-### Phase 3 — Performance Optimization & Fragmented-Block Architecture
+### Phase 3 — Performance Optimization & Fragmented-Block Architecture (`COMPLETED`)
 
-- [ ] **3.1** Add `criterion` benchmarks in `rust/benches/` for `keygen`, `encapsulate`, `decapsulate`, `sign`, `verify`, and `fragment`.
-- [ ] **3.2** Optimize `rust/src/fragment.rs` for parallel block processing (targeting `<50ms` mobile latency and 40%+ throughput).
-- [ ] **3.3** Profile memory allocations and ensure zero-copy / stack-bounded hot paths where possible.
+- [x] **3.1** Add `criterion` benchmarks in `rust/benches/` for `keygen`, `encapsulate`, `decapsulate`, `sign`, `verify`, and `fragment`.
+- [x] **3.2** Optimize `rust/src/fragment.rs` for parallel block processing (targeting `<50ms` mobile latency and 40%+ throughput).
+- [x] **3.3** Profile memory allocations and ensure zero-copy / stack-bounded hot paths where possible.
 
 ---
 
