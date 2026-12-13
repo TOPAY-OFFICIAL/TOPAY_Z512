@@ -1,6 +1,8 @@
 # topayz512 Monorepo
 
-**topayz512** is a multi-language reference implementation of a post-quantum 512-bit encryption library designed for the next generation of secure communications. It provides quantum-safe cryptographic primitives with a revolutionary **fragmented-block architecture** that enables parallel processing across devices from smartphones to supercomputers.
+**topayz512** is a multi-language reference implementation of a post-quantum cryptographic library designed for a **10+ year quantum-safe security horizon** (NIST Level 5 / ≥256-bit quantum security). It combines standardized post-quantum primitives with a **fragmented-block architecture** for parallel processing across devices from smartphones to servers.
+
+> **2026 Rework Status (Rust-First):** The Rust core (`rust/`) has been upgraded to **NIST FIPS 203 ML-KEM-1024** with OS-backed CSPRNG (`OsRng`), automatic secret zeroization (`zeroize`), and constant-time comparisons (`subtle`). See [ROADMAP_AND_TASK_MAP.md](ROADMAP_AND_TASK_MAP.md) for the full 5-phase plan (Go and JS/TS parity will follow).
 
 ## 🌟 Key Features
 
