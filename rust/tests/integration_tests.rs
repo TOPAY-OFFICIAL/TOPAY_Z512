@@ -23,10 +23,17 @@ fn test_complete_workflow() {
     let message_hash = Hash::new(message);
 
     // KEM encapsulation
+<<<<<<< HEAD
     let (ciphertext, shared_secret1) = Kem::encapsulate(&kem_public).unwrap();
 
     // KEM decapsulation
     let shared_secret2 = Kem::decapsulate(&kem_secret, &ciphertext).unwrap();
+=======
+    let (ciphertext, shared_secret1) = Kem::encapsulate(&kem_public);
+
+    // KEM decapsulation
+    let shared_secret2 = Kem::decapsulate(&kem_secret, &ciphertext);
+>>>>>>> 5041bdb1714b2ac79a4649986dd348158c83a332
 
     // Verify shared secrets match
     assert_eq!(shared_secret1.to_bytes(), shared_secret2.to_bytes());
@@ -68,10 +75,17 @@ fn test_serialization_roundtrip() {
     let (kem_public, kem_secret) = Kem::keygen();
 
     let public_hex = kem_public.to_hex();
+<<<<<<< HEAD
     let secret_bytes = kem_secret.to_bytes();
 
     let restored_public = topayz512::kem::PublicKey::from_hex(&public_hex).unwrap();
     let restored_secret = topayz512::kem::SecretKey::from_bytes(&secret_bytes).unwrap();
+=======
+    let secret_hex = kem_secret.to_hex();
+
+    let restored_public = topayz512::kem::PublicKey::from_hex(&public_hex).unwrap();
+    let restored_secret = topayz512::kem::SecretKey::from_hex(&secret_hex).unwrap();
+>>>>>>> 5041bdb1714b2ac79a4649986dd348158c83a332
 
     assert_eq!(kem_public.to_bytes(), restored_public.to_bytes());
     assert_eq!(kem_secret.to_bytes(), restored_secret.to_bytes());
@@ -214,8 +228,13 @@ fn test_performance_characteristics() {
     // KEM operations should be reasonable
     for _ in 0..5 {
         let (public_key, secret_key) = Kem::keygen();
+<<<<<<< HEAD
         let (ciphertext, _) = Kem::encapsulate(&public_key).unwrap();
         let _ = Kem::decapsulate(&secret_key, &ciphertext).unwrap();
+=======
+        let (ciphertext, _) = Kem::encapsulate(&public_key);
+        let _ = Kem::decapsulate(&secret_key, &ciphertext);
+>>>>>>> 5041bdb1714b2ac79a4649986dd348158c83a332
     }
     let kem_time = start.elapsed();
 

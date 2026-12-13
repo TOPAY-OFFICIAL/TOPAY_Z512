@@ -8,16 +8,24 @@ use alloc::{string::String, vec::Vec};
 
 use crate::error::{Result, TopayzError};
 use crate::{PRIVATE_KEY_SIZE, PUBLIC_KEY_SIZE};
+<<<<<<< HEAD
 use rand_core::{OsRng, RngCore};
 use subtle::ConstantTimeEq;
 use zeroize::{Zeroize, ZeroizeOnDrop};
 
 /// A private key for TOPAY-Z512 with optimized layout
 #[derive(Debug, Clone, Zeroize, ZeroizeOnDrop)]
+=======
+use std::time::{SystemTime, UNIX_EPOCH};
+
+/// A private key for TOPAY-Z512 with optimized layout
+#[derive(Debug, Clone, PartialEq, Eq)]
+>>>>>>> 5041bdb1714b2ac79a4649986dd348158c83a332
 pub struct PrivateKey {
     bytes: [u8; PRIVATE_KEY_SIZE],
 }
 
+<<<<<<< HEAD
 impl PartialEq for PrivateKey {
     #[inline]
     fn eq(&self, other: &Self) -> bool {
@@ -27,12 +35,76 @@ impl PartialEq for PrivateKey {
 
 impl Eq for PrivateKey {}
 
+=======
+>>>>>>> 5041bdb1714b2ac79a4649986dd348158c83a332
 /// A public key for TOPAY-Z512 with optimized layout
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct PublicKey {
     bytes: [u8; PUBLIC_KEY_SIZE],
 }
 
+<<<<<<< HEAD
+=======
+/// High-performance pseudo-random number generator optimized for key generation
+struct OptimizedRng {
+    state: [u64; 4], // Xoshiro256** state for better randomness
+}
+
+impl OptimizedRng {
+    /// Create a new optimized RNG with better entropy
+    #[inline]
+    fn new() -> Self {
+        let now = SystemTime::now()
+            .duration_since(UNIX_EPOCH)
+            .unwrap()
+            .as_nanos() as u64;
+
+        // Initialize with better entropy using multiple sources
+        let state = [
+            now,
+            now.wrapping_mul(0x9E3779B97F4A7C15),
+            now.wrapping_mul(0xBF58476D1CE4E5B9),
+            now.wrapping_mul(0x94D049BB133111EB),
+        ];
+
+        Self { state }
+    }
+
+    /// Generate random bytes efficiently
+    #[inline]
+    fn fill_bytes(&mut self, bytes: &mut [u8]) {
+        let mut i = 0;
+        while i < bytes.len() {
+            let random_u64 = self.next_u64();
+            let remaining = bytes.len() - i;
+            let to_copy = core::cmp::min(8, remaining);
+
+            // Copy bytes efficiently
+            let random_bytes = random_u64.to_le_bytes();
+            bytes[i..i + to_copy].copy_from_slice(&random_bytes[..to_copy]);
+            i += to_copy;
+        }
+    }
+
+    /// Optimized Xoshiro256** implementation for better randomness
+    #[inline(always)]
+    fn next_u64(&mut self) -> u64 {
+        let result = self.state[1].wrapping_mul(5).rotate_left(7).wrapping_mul(9);
+        let t = self.state[1] << 17;
+
+        self.state[2] ^= self.state[0];
+        self.state[3] ^= self.state[1];
+        self.state[1] ^= self.state[2];
+        self.state[0] ^= self.state[3];
+
+        self.state[2] ^= t;
+        self.state[3] = self.state[3].rotate_left(45);
+
+        result
+    }
+}
+
+>>>>>>> 5041bdb1714b2ac79a4649986dd348158c83a332
 /// A cryptographic key pair consisting of a private and public key with optimized layout
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct KeyPair {
@@ -41,11 +113,20 @@ pub struct KeyPair {
 }
 
 impl PrivateKey {
+<<<<<<< HEAD
     /// Generate a new random private key
     #[inline]
     pub fn generate() -> Self {
         let mut bytes = [0u8; PRIVATE_KEY_SIZE];
         OsRng.fill_bytes(&mut bytes);
+=======
+    /// Generate a new random private key with optimized performance
+    #[inline]
+    pub fn generate() -> Self {
+        let mut rng = OptimizedRng::new();
+        let mut bytes = [0u8; PRIVATE_KEY_SIZE];
+        rng.fill_bytes(&mut bytes);
+>>>>>>> 5041bdb1714b2ac79a4649986dd348158c83a332
         Self { bytes }
     }
 
@@ -117,6 +198,7 @@ impl PrivateKey {
         PublicKey::from_bytes(public_bytes)
     }
 
+<<<<<<< HEAD
     /// Batch generate multiple private keys
     pub fn batch_generate(count: usize) -> Vec<Self> {
         let mut keys = Vec::with_capacity(count);
@@ -124,6 +206,16 @@ impl PrivateKey {
         for _ in 0..count {
             let mut bytes = [0u8; PRIVATE_KEY_SIZE];
             OsRng.fill_bytes(&mut bytes);
+=======
+    /// Batch generate multiple private keys for improved performance
+    pub fn batch_generate(count: usize) -> Vec<Self> {
+        let mut keys = Vec::with_capacity(count);
+        let mut rng = OptimizedRng::new();
+
+        for _ in 0..count {
+            let mut bytes = [0u8; PRIVATE_KEY_SIZE];
+            rng.fill_bytes(&mut bytes);
+>>>>>>> 5041bdb1714b2ac79a4649986dd348158c83a332
             keys.push(Self { bytes });
         }
 
@@ -132,6 +224,7 @@ impl PrivateKey {
 
     /// Secure zero out private key (for security)
     pub fn zeroize(&mut self) {
+<<<<<<< HEAD
         Zeroize::zeroize(&mut self.bytes);
     }
 
@@ -139,6 +232,15 @@ impl PrivateKey {
     #[inline(always)]
     pub fn equals(&self, other: &PrivateKey) -> bool {
         self.bytes.ct_eq(&other.bytes).into()
+=======
+        self.bytes.fill(0);
+    }
+
+    /// Fast equality check for private keys
+    #[inline(always)]
+    pub fn equals(&self, other: &PrivateKey) -> bool {
+        self.bytes == other.bytes
+>>>>>>> 5041bdb1714b2ac79a4649986dd348158c83a332
     }
 }
 
@@ -240,6 +342,7 @@ impl KeyPair {
         (self.private_key.to_hex(), self.public_key.to_hex())
     }
 
+<<<<<<< HEAD
     /// Batch generate multiple key pairs
     pub fn batch_generate(count: usize) -> Vec<Self> {
         let mut keypairs = Vec::with_capacity(count);
@@ -247,6 +350,16 @@ impl KeyPair {
         for _ in 0..count {
             let mut private_bytes = [0u8; PRIVATE_KEY_SIZE];
             OsRng.fill_bytes(&mut private_bytes);
+=======
+    /// Batch generate multiple key pairs for improved performance
+    pub fn batch_generate(count: usize) -> Vec<Self> {
+        let mut keypairs = Vec::with_capacity(count);
+        let mut rng = OptimizedRng::new();
+
+        for _ in 0..count {
+            let mut private_bytes = [0u8; PRIVATE_KEY_SIZE];
+            rng.fill_bytes(&mut private_bytes);
+>>>>>>> 5041bdb1714b2ac79a4649986dd348158c83a332
 
             let private_key = PrivateKey::from_bytes(private_bytes);
             let public_key = private_key.public_key();
@@ -300,7 +413,17 @@ impl From<[u8; PUBLIC_KEY_SIZE]> for PublicKey {
     }
 }
 
+<<<<<<< HEAD
 // Implement Drop for secure cleanup (PrivateKey uses ZeroizeOnDrop)
+=======
+// Implement Drop for secure cleanup
+impl Drop for PrivateKey {
+    fn drop(&mut self) {
+        self.zeroize();
+    }
+}
+
+>>>>>>> 5041bdb1714b2ac79a4649986dd348158c83a332
 impl Drop for KeyPair {
     fn drop(&mut self) {
         self.zeroize();

@@ -30,8 +30,13 @@ fn main() {
     // 3. Key Encapsulation Mechanism
     println!("3. Key Encapsulation:");
     let (kem_public, kem_secret) = Kem::keygen();
+<<<<<<< HEAD
     let (ciphertext, shared_secret1) = Kem::encapsulate(&kem_public).unwrap();
     let shared_secret2 = Kem::decapsulate(&kem_secret, &ciphertext).unwrap();
+=======
+    let (ciphertext, shared_secret1) = Kem::encapsulate(&kem_public);
+    let shared_secret2 = Kem::decapsulate(&kem_secret, &ciphertext);
+>>>>>>> 5041bdb1714b2ac79a4649986dd348158c83a332
 
     println!("   ✅ Generated KEM keys");
     println!("   ✅ Encapsulated shared secret");

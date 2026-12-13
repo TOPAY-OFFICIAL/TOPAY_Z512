@@ -135,7 +135,11 @@ fn benchmark_kem_operations() {
 
     // Decapsulation
     let (public_key, secret_key) = Kem::keygen();
+<<<<<<< HEAD
     let (ciphertext, _) = Kem::encapsulate(&public_key).unwrap();
+=======
+    let (ciphertext, _) = Kem::encapsulate(&public_key);
+>>>>>>> 5041bdb1714b2ac79a4649986dd348158c83a332
     let start = Instant::now();
     for _ in 0..iterations {
         let _shared_secret = Kem::decapsulate(&secret_key, &ciphertext);
