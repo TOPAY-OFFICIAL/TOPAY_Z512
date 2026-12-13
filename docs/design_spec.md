@@ -48,10 +48,10 @@ The library uses lattice-based cryptography for quantum resistance:
 
 ### Quantum Resistance
 
-All algorithms are designed to resist attacks from both classical and quantum computers:
+All algorithms are designed for a **10+ year post-quantum security horizon** (NIST Level 5):
 
-- **Classical Security**: 256-bit equivalent
-- **Quantum Security**: 128-bit equivalent (NIST Level 1)
+- **Classical Security**: ≥512-bit equivalent
+- **Quantum Security**: ≥256-bit equivalent (NIST Level 5: ML-KEM-1024 / ML-DSA-87 / SHA3-512)
 
 ### Side-Channel Resistance
 

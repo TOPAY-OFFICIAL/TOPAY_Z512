@@ -44,11 +44,11 @@ flowchart LR
 
 ---
 
-### Phase 4 — Security Audit & Canonical Test Vectors
+### Phase 4 — Security Audit & Canonical Test Vectors (`COMPLETED`)
 
-- [ ] **4.1** Run `crypto-allowlist-scan` across `rust/` to confirm zero legacy/weak primitives remain.
-- [ ] **4.2** Generate canonical Known-Answer Tests (KATs) in `test-vectors/` (ML-KEM-1024, ML-DSA-87, SHAKE256, `fragment`).
-- [ ] **4.3** Update `docs/design_spec.md` and `docs/api_reference.md` to reflect NIST Level 5 parameters and benchmarks.
+- [x] **4.1** Run `crypto-allowlist-scan` across `rust/` to confirm zero legacy/weak primitives remain.
+- [x] **4.2** Generate canonical Known-Answer Tests (KATs) in `test-vectors/` (ML-KEM-1024, ML-DSA-87, SHAKE256, `fragment`).
+- [x] **4.3** Update `docs/design_spec.md` and `docs/api_reference.md` to reflect NIST Level 5 parameters and benchmarks.
 
 ---
 
